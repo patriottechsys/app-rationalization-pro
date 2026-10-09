@@ -63,7 +63,7 @@ class ClaudeClient:
     - Roadmap planning assistance
     """
 
-    DEFAULT_MODEL = "claude-sonnet-4-20250514"
+    DEFAULT_MODEL = "claude-sonnet-5-5"
     MAX_TOKENS = 4096
 
     # System prompts for different contexts
@@ -111,8 +111,9 @@ Document style guidelines:
         Initialize Claude client.
 
         Args:
-            api_key: Anthropic API key (defaults to ANTHROPIC_API_KEY env var)
-            model: Model to use (defaults to claude-sonnet-4-20250514)
+            api_key: Anthropic API key (defaults to ANTHROPIC_API_KEY env var;
+                     shared key: Key Vault kv-demo-apps-shared, secret Demo-Apps-Share-API-Key)
+            model: Model to use (defaults to claude-sonnet-5-5)
         """
         self.api_key = api_key or os.environ.get('ANTHROPIC_API_KEY')
         self.model = model or self.DEFAULT_MODEL

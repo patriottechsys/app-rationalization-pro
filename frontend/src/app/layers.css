@@ -1,0 +1,3 @@
+/* Cascade-layer order for the whole app. Imported first in the root layout: Next.js hoists CSS
+   imports, so this line must live in its own file to name the layers before anything else does. */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;

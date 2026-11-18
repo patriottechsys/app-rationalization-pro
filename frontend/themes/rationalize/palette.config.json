@@ -1,0 +1,91 @@
+{
+  "modeStrategy": "light-and-dark",
+  "families": [
+    {
+      "id": "accent",
+      "name": "Accent",
+      "seed": "#15171c",
+      "kind": "neutral",
+      "anchors": [
+        {
+          "mode": "light",
+          "stop": 10,
+          "color": "#15171c",
+          "policy": "exact"
+        }
+      ]
+    },
+    {
+      "id": "neutral",
+      "name": "Neutral",
+      "seed": "#7a808a",
+      "kind": "neutral",
+      "anchors": [
+        {
+          "mode": "light",
+          "stop": 55,
+          "color": "#7a808a",
+          "policy": "exact"
+        },
+        {
+          "mode": "dark",
+          "stop": 55,
+          "color": "#7a808a",
+          "policy": "exact"
+        }
+      ]
+    },
+    {
+      "id": "success",
+      "name": "Success",
+      "seed": "#146c2e",
+      "anchors": [
+        {
+          "mode": "light",
+          "stop": 40,
+          "color": "#146c2e",
+          "policy": "exact"
+        }
+      ]
+    },
+    {
+      "id": "warning",
+      "name": "Warning",
+      "seed": "#8f4c00",
+      "anchors": [
+        {
+          "mode": "light",
+          "stop": 40,
+          "color": "#8f4c00",
+          "policy": "exact"
+        }
+      ]
+    },
+    {
+      "id": "danger",
+      "name": "Danger",
+      "seed": "#ba1a1a",
+      "anchors": [
+        {
+          "mode": "light",
+          "stop": 45,
+          "color": "#ba1a1a",
+          "policy": "exact"
+        }
+      ]
+    },
+    {
+      "id": "info",
+      "name": "Info",
+      "seed": "#1d4ed8",
+      "anchors": [
+        {
+          "mode": "light",
+          "stop": 40,
+          "color": "#1d4ed8",
+          "policy": "exact"
+        }
+      ]
+    }
+  ]
+}

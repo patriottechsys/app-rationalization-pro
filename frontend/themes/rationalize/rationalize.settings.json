@@ -1,0 +1,54 @@
+{
+  "name": "rationalize",
+  "like": "neutral",
+  "mode": "light-only",
+  "settings": [
+    {
+      "thing": "accent",
+      "value": "#15171c",
+      "source": "dial"
+    },
+    {
+      "thing": "neutral",
+      "value": "#7a808a",
+      "source": "dial"
+    },
+    {
+      "thing": "success",
+      "value": "#146c2e",
+      "source": "dial"
+    },
+    {
+      "thing": "warning",
+      "value": "#8f4c00",
+      "source": "dial"
+    },
+    {
+      "thing": "info",
+      "value": "#1d4ed8",
+      "source": "dial"
+    },
+    {
+      "thing": "danger",
+      "value": "#ba1a1a",
+      "source": "dial"
+    },
+    {
+      "thing": "corners",
+      "value": "large",
+      "source": "dial"
+    },
+    {
+      "thing": "--font-family-body",
+      "value": "var(--font-poppins, Poppins), ui-sans-serif, system-ui, sans-serif",
+      "source": "token"
+    },
+    {
+      "thing": "--font-family-heading",
+      "value": "var(--font-bricolage, \"Bricolage Grotesque\"), var(--font-poppins, Poppins), ui-sans-serif, system-ui, sans-serif",
+      "source": "token"
+    }
+  ],
+  "lifted": [],
+  "palette": "62f48e027b482e145f1f053cf05343bd6669cafe719e13324b2a50420f4363b7"
+}

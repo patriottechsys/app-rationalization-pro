@@ -635,6 +635,9 @@ class TechDebtCalculator:
                 })
                 current_date = sprint_end
                 sprint_number += 1
+            else:
+                # Every remaining item is larger than one sprint's budget: none can ever be scheduled.
+                break
 
         # Summary
         total_roadmap_hours = sum(s['total_hours'] for s in roadmap)

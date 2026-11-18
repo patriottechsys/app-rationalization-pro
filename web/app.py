@@ -90,7 +90,7 @@ rationalization_engine = RationalizationEngine()
 def inject_globals():
     """Inject global variables into all templates."""
     return {
-        'app_name': 'App Rationalization Pro',
+        'app_name': 'Rationalize',
         'company_name': 'Patriot Tech Systems',
         'current_year': datetime.now().year
     }
@@ -1011,7 +1011,8 @@ def chat_stream():
             generate(),
             mimetype='text/event-stream',
             headers={
-                'Cache-Control': 'no-cache',
+                # no-transform: proxies (incl. Next.js gzip) must not buffer the stream into bursts
+                'Cache-Control': 'no-cache, no-transform',
                 'X-Accel-Buffering': 'no'
             }
         )

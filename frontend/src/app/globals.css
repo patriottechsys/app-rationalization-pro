@@ -1,0 +1,162 @@
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
+@import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+/* Maps Tailwind names onto Astryx tokens: text-primary, text-secondary, bg-body, bg-surface, bg-card,
+   bg-muted, border-border, bg-accent, text-on-accent, text-success, bg-success-muted, rounded-lg, shadow-md... */
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "lenis/dist/lenis.css";
+
+/* The app is light-only: dark: variants apply only under an explicit .dark class. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * App tokens. Colours, fonts, corners and shadows come from the Astryx theme
+ * (themes/rationalize, changed with `npx astryx experimental theme editor set rationalize ...`).
+ * This file only holds what the theme does not: page layout and the display type roles.
+ * Change a value here and every screen follows.
+ */
+:root {
+  /* Page layout: margins and widths for all screens */
+  --page-gutter: var(--spacing-8);
+  --page-max: 85rem;
+  --page-pad-top: var(--spacing-8);
+  --page-pad-bottom: 5rem;
+  --section-gap: var(--spacing-5);
+  --nav-height: 4rem;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --page-gutter: var(--spacing-4);
+    --page-pad-top: var(--spacing-5);
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-family-heading);
+
+  /* Display type roles for headlines and big numbers (Astryx Heading/Text cover everything smaller). */
+  --text-display-1: clamp(2.75rem, 6.5vw, 5.75rem);
+  --text-display-1--line-height: 0.95;
+  --text-display-1--letter-spacing: -0.035em;
+  --text-display-1--font-weight: 760;
+  --text-display-2: clamp(2rem, 4.2vw, 3.5rem);
+  --text-display-2--line-height: 1.02;
+  --text-display-2--letter-spacing: -0.03em;
+  --text-display-2--font-weight: 720;
+  --text-display-3: clamp(1.5rem, 2.4vw, 2rem);
+  --text-display-3--line-height: 1.12;
+  --text-display-3--letter-spacing: -0.02em;
+  --text-display-3--font-weight: 680;
+  --text-stat-xl: clamp(3.25rem, 7.5vw, 6rem);
+  --text-stat-xl--line-height: 0.9;
+  --text-stat-xl--letter-spacing: -0.04em;
+  --text-stat-xl--font-weight: 800;
+  --text-stat: clamp(2.25rem, 4vw, 3.25rem);
+  --text-stat--line-height: 0.95;
+  --text-stat--letter-spacing: -0.035em;
+  --text-stat--font-weight: 760;
+  --text-stat-sm: 1.875rem;
+  --text-stat-sm--line-height: 1;
+  --text-stat-sm--letter-spacing: -0.03em;
+  --text-stat-sm--font-weight: 720;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.75rem;
+  --text-title--font-weight: 560;
+  --text-lede: clamp(1.0625rem, 1.4vw, 1.25rem);
+  --text-lede--line-height: 1.55;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.25rem;
+  --text-label--letter-spacing: 0.02em;
+  --text-label--font-weight: 560;
+
+  /* TIME categories (theme localTokens: success, warning, info, error): text-invest, bg-invest-soft... */
+  --color-invest: var(--invest);
+  --color-invest-soft: var(--invest-soft);
+  --color-tolerate: var(--tolerate);
+  --color-tolerate-soft: var(--tolerate-soft);
+  --color-migrate: var(--migrate);
+  --color-migrate-soft: var(--migrate-soft);
+  --color-eliminate: var(--eliminate);
+  --color-eliminate-soft: var(--eliminate-soft);
+  --color-invest-bright: var(--invest-bright);
+  --color-tolerate-bright: var(--tolerate-bright);
+  --color-migrate-bright: var(--migrate-bright);
+  --color-eliminate-bright: var(--eliminate-bright);
+
+  /* Dark surfaces that stay dark in light mode (landing hero, footer) */
+  --color-inverse: var(--color-background-inverted);
+  --color-on-inverse: var(--color-on-dark);
+
+  --ease-emphasized: var(--ease-move);
+  --spacing-nav: var(--nav-height);
+  --spacing-section: var(--section-gap);
+}
+
+/* Page container: every screen's side margins and max width come from :root above. */
+@utility page-container {
+  width: 100%;
+  max-width: calc(var(--page-max) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+@utility page-body {
+  padding-top: var(--page-pad-top);
+  padding-bottom: var(--page-pad-bottom);
+}
+
+/* State layer for custom interactive surfaces: hover 8%, focus/press 10% of the content colour. */
+@utility state-layer {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-fast, 150ms) var(--ease-move);
+  }
+  &:hover::after { opacity: 0.08; }
+  &:focus-visible::after, &:active::after { opacity: 0.1; }
+}
+
+@layer base {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    font-family: var(--font-family-body);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-background-body);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  /* Bricolage Grotesque: optical sizing follows font size automatically */
+  .font-display {
+    font-optical-sizing: auto;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  ::selection {
+    background: var(--color-accent-muted);
+    color: var(--color-text-primary);
+  }
+  * {
+    scrollbar-color: var(--color-border-emphasized) transparent;
+    scrollbar-width: thin;
+  }
+}
